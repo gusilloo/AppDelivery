@@ -29,6 +29,7 @@ final class Carrito {
     }
 
     func vaciar() { items.removeAll() }
+<<<<<<< HEAD
     
     func cambiarCantidad(_ item: ItemCarrito, por delta: Int) {
         guard let i = items.firstIndex(where: { $0.id == item.id }) else { return }
@@ -39,4 +40,6 @@ final class Carrito {
     func quitar(at offsets: IndexSet) {
         items.remove(atOffsets: offsets)
     }
+=======
+>>>>>>> 4ea1f25003dc7817b601dede07f90af6bef9bbe8
 }

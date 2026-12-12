@@ -13,6 +13,7 @@ final class Catalogo {
     var productos: [Producto] = []
     var cargando = false
     var mensajeError: String?
+<<<<<<< HEAD
     var errorAccion: String?
     var sesionVencida = false
 
@@ -64,11 +65,23 @@ final class Catalogo {
             productos = try await conToken(sesion) { try await API.productos(token: $0) }
         } catch APIError.noAutorizado where sesion.esAdmin {
             sesionVencida = true
+=======
+    var sesionVencida = false
+
+    func cargar(token: String) async {
+        cargando = true
+        mensajeError = nil
+        do {
+            productos = try await API.productos(token: token)
+        } catch APIError.noAutorizado {
+            sesionVencida = true          // el token duró 24 h y ya venció
+>>>>>>> 4ea1f25003dc7817b601dede07f90af6bef9bbe8
         } catch {
             mensajeError = error.localizedDescription
         }
         cargando = false
     }
+<<<<<<< HEAD
 
     // CREATE: devuelve un mensaje de error, o nil si salió bien
     func crear(_ datos: ProductoEnvio, sesion: Sesion) async -> String? {
@@ -102,4 +115,6 @@ final class Catalogo {
             return error.localizedDescription
         }
     }
+=======
+>>>>>>> 4ea1f25003dc7817b601dede07f90af6bef9bbe8
 }

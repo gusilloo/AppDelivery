@@ -37,8 +37,12 @@ struct RegistroAPI: Decodable {
 // MARK: - Errores
 
 enum APIError: LocalizedError {
+<<<<<<< HEAD
     case urlInvalida, noAutorizado, datosInvalidos, conflicto
     case noEncontrado, solicitudInvalida, servidor(Int)
+=======
+    case urlInvalida, noAutorizado, datosInvalidos, conflicto, servidor(Int)
+>>>>>>> 4ea1f25003dc7817b601dede07f90af6bef9bbe8
 
     var errorDescription: String? {
         switch self {
@@ -46,8 +50,11 @@ enum APIError: LocalizedError {
         case .noAutorizado: return "Correo o contraseña incorrectos, o tu sesión venció"
         case .datosInvalidos: return "Correo inválido o contraseña fuera de 8 a 72 caracteres"
         case .conflicto: return "Ese correo ya está registrado"
+<<<<<<< HEAD
         case .noEncontrado: return "El registro ya no existe"
         case .solicitudInvalida: return "Los datos enviados no son validos"
+=======
+>>>>>>> 4ea1f25003dc7817b601dede07f90af6bef9bbe8
         case .servidor(let codigo): return "Error del servidor (\(codigo))"
         }
     }
@@ -131,6 +138,7 @@ extension API {
         return registros.flatMap { productos(de: $0)}
     }
     
+<<<<<<< HEAD
     private static func productos(de registro: RegistroAPI) -> [Producto] {
         let p = registro.payload
         let tipo = p.tipo?.lowercased()
@@ -149,6 +157,20 @@ extension API {
                                           categoria: item.categoria ?? "",
                                           icono: item.icono ?? "fork.knife",
                                           editable: false))
+=======
+    private static func productos (de registro: RegistroAPI) -> [Producto] {
+        let p = registro.payload
+        
+        if p.tipo == "producto", let nombre = p.nombre, let precio = p.precio {
+            return [Producto(id: registro.id, nombre: nombre, detalle: p.detalle ?? "", precio: precio, categoria: p.categoria ?? "",
+                             icono: p.icono ?? "fork.knife")]
+        }
+        if p.tipo == "menu", let lista = p.productos {
+            var resultado: [Producto] = []
+            for (indice, item) in lista.enumerated() {
+                guard let nombre = item.nombre, let precio = item.precio else { continue }
+                resultado.append(Producto(id: "\(registro.id)-\(indice)", nombre: nombre, detalle: item.detalle ?? "", precio: precio, categoria: item.categoria ?? "", icono: item.icono ?? "fork.knife"))
+>>>>>>> 4ea1f25003dc7817b601dede07f90af6bef9bbe8
             }
             return resultado
         }
@@ -158,6 +180,7 @@ extension API {
     
 }
 
+<<<<<<< HEAD
 struct ProductoEnvio: Encodable {
     let tipo = "producto"
     let nombre: String
@@ -225,3 +248,5 @@ extension ProductoEnvio {
                       precio: 8.5, categoria: "Postres", icono: "birthday.cake.fill")
     ]
 }
+=======
+>>>>>>> 4ea1f25003dc7817b601dede07f90af6bef9bbe8
