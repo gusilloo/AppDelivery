@@ -1,0 +1,45 @@
+name: Compilar app iOS
+
+# Se ejecuta en cada push a main, y también a mano desde la pestaña Actions
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  compilar:
+    runs-on: macos-26   # Mac virtual de GitHub con Xcode 26
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Mostrar versión de Xcode
+        run: xcodebuild -version
+
+      - name: Compilar para el simulador de iPhone
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project AppDelivery.xcodeproj \
+            -target AppDelivery \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log
+
+      - name: Lista de errores (solo si falla)
+        if: failure()
+        run: grep -E "error:" build.log | sort -u | head -60
+
+      - name: Empaquetar la app compilada
+        if: success()
+        run: |
+          cd build/Debug-iphonesimulator
+          zip -r -q "$GITHUB_WORKSPACE/AppDelivery-simulador.zip" AppDelivery.app
+
+      - name: Guardar la app como archivo descargable
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: AppDelivery-simulador
+          path: AppDelivery-simulador.zip
