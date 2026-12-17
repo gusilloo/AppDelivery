@@ -11,10 +11,7 @@ import SwiftUI
 final class Sesion {
     var token: String? = UserDefaults.standard.string(forKey: "token")
     var email: String = UserDefaults.standard.string(forKey: "email") ?? ""
-<<<<<<< HEAD
     var esAdmin: Bool { email.lowercased() == Admin.email }
-=======
->>>>>>> 4ea1f25003dc7817b601dede07f90af6bef9bbe8
 
     /// Devuelve un mensaje de error, o nil si todo salió bien.
     func login(email: String, password: String) async -> String? {

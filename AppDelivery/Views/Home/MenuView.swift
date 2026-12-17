@@ -5,15 +5,11 @@
 //  Created by Alumno on 31/10/26.
 //
 
-<<<<<<< HEAD
 
-=======
->>>>>>> 4ea1f25003dc7817b601dede07f90af6bef9bbe8
 import SwiftUI
 
 struct MenuView: View {
     @Environment(Sesion.self) private var sesion
-<<<<<<< HEAD
     @Environment(Carrito.self) private var carrito
     @State private var catalogo = Catalogo()
 
@@ -38,21 +34,11 @@ struct MenuView: View {
         catalogo.productos.filter { p in
             (categoria == nil || p.categoria == categoria) &&
             (busqueda.isEmpty || p.nombre.localizedCaseInsensitiveContains(busqueda))
-=======
-    @State private var catalogo = Catalogo()
-    @State private var busqueda = ""
-
-    private var filtrados: [Producto] {
-        if busqueda.isEmpty { return catalogo.productos }
-        return catalogo.productos.filter {
-            $0.nombre.localizedCaseInsensitiveContains(busqueda)
->>>>>>> 4ea1f25003dc7817b601dede07f90af6bef9bbe8
         }
     }
 
     var body: some View {
         NavigationStack {
-<<<<<<< HEAD
             ZStack(alignment: .bottom) {
                 Color.secundary2.ignoresSafeArea()
 
@@ -218,34 +204,11 @@ struct MenuView: View {
                 Label("Eliminar", systemImage: "trash")
             }
         }
-=======
-            lista
-                .navigationTitle("Menú")
-                .searchable(text: $busqueda, prompt: "Buscar producto")
-                .toolbar { botonSalir }
-                .task { await recargar() }
-                .refreshable { await recargar() }
-                .onChange(of: catalogo.sesionVencida) { _, vencida in
-                    if vencida { sesion.cerrar() }
-                }
-        }
-    }
-
-    private var lista: some View {
-        List(filtrados) { producto in
-            FilaProducto(producto: producto)
-        }
-        .overlay { estadoVacio }
->>>>>>> 4ea1f25003dc7817b601dede07f90af6bef9bbe8
     }
 
     @ViewBuilder
     private var estadoVacio: some View {
-<<<<<<< HEAD
         if filtrados.isEmpty {
-=======
-        if catalogo.productos.isEmpty {
->>>>>>> 4ea1f25003dc7817b601dede07f90af6bef9bbe8
             if catalogo.cargando {
                 ProgressView()
             } else if let error = catalogo.mensajeError {
@@ -258,7 +221,6 @@ struct MenuView: View {
         }
     }
 
-<<<<<<< HEAD
     // MARK: Formularios
 
     private var formularioNuevo: some View {
@@ -278,49 +240,12 @@ struct MenuView: View {
             get: { catalogo.errorAccion != nil },
             set: { if !$0 { catalogo.errorAccion = nil } }
         )
-=======
-    @ToolbarContentBuilder
-    private var botonSalir: some ToolbarContent {
-        ToolbarItem(placement: .topBarTrailing) {
-            Button("Salir") { sesion.cerrar() }
-        }
-    }
-
-    private func recargar() async {
-        await catalogo.cargar(token: sesion.token ?? "")
-    }
-}
-
-struct FilaProducto: View {
-    let producto: Producto
-
-    var body: some View {
-        HStack(spacing: 14) {
-            Image(systemName: producto.icono)
-                .font(.title)
-                .frame(width: 44)
-                .foregroundStyle(Color.secundary)
-            VStack(alignment: .leading) {
-                Text(producto.nombre).font(.headline)
-                Text(producto.detalle)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            Spacer()
-            Text(producto.precio, format: .currency(code: "PEN"))
-                .bold()
-        }
->>>>>>> 4ea1f25003dc7817b601dede07f90af6bef9bbe8
     }
 }
 
 #Preview {
-<<<<<<< HEAD
     MenuView()
         .environment(Sesion())
         .environment(Carrito())
         .modelContainer(for: [Pedido.self], inMemory: true)
-=======
-    MenuView().environment(Sesion())
->>>>>>> 4ea1f25003dc7817b601dede07f90af6bef9bbe8
 }

@@ -7,11 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-<<<<<<< HEAD
 		FB32E28530BB7BA9004945F7 /* AppDelivery.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AppDelivery.app; sourceTree = BUILT_PRODUCTS_DIR; };
-=======
-		FBB0C33B3055EC5000E839DC /* AppDelivery.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = AppDelivery.app; path = "/Users/alumno/Downloads/AppDelivery/build/Debug-iphoneos/AppDelivery.app"; sourceTree = "<absolute>"; };
->>>>>>> 4ea1f25003dc7817b601dede07f90af6bef9bbe8
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -49,10 +45,7 @@
 				FB19C48F305F1F5F0033B623 /* AppDelivery */,
 				FB881564309691C200A7FE35 /* appiosTests */,
 				FB881566309691E700A7FE35 /* appiosUITests */,
-<<<<<<< HEAD
 				FB32E28530BB7BA9004945F7 /* AppDelivery.app */,
-=======
->>>>>>> 4ea1f25003dc7817b601dede07f90af6bef9bbe8
 			);
 			sourceTree = "<group>";
 		};
@@ -80,11 +73,7 @@
 			packageProductDependencies = (
 			);
 			productName = AppDelivery;
-<<<<<<< HEAD
 			productReference = FB32E28530BB7BA9004945F7 /* AppDelivery.app */;
-=======
-			productReference = FBB0C33B3055EC5000E839DC /* AppDelivery.app */;
->>>>>>> 4ea1f25003dc7817b601dede07f90af6bef9bbe8
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */

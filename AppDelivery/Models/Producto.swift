@@ -15,8 +15,5 @@ struct Producto: Identifiable, Hashable {
     let precio: Double
     let categoria: String
     let icono: String
-<<<<<<< HEAD
     var editable = true
-=======
->>>>>>> 4ea1f25003dc7817b601dede07f90af6bef9bbe8
 }
