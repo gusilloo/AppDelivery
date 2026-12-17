@@ -5,6 +5,7 @@
 //  Created by Alumno on 26/09/26.
 //
 import SwiftUI
+import SwiftData
 
 struct ConfirmarContraseña: View {
     @Bindable var form: FormularioRegistro

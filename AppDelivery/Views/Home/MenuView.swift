@@ -7,6 +7,7 @@
 
 
 import SwiftUI
+import SwiftData
 
 struct MenuView: View {
     @Environment(Sesion.self) private var sesion

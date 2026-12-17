@@ -5,6 +5,7 @@
 //  Created by Alumno on 19/09/26.
 //
 import SwiftUI
+import SwiftData
 
 struct LoginView: View {
     @Environment(Sesion.self) private var sesion
